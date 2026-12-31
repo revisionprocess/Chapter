@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tester</title>
+<meta name="description" content="Projects I'm working on, open for beta testing.">
+<meta property="og:title" content="Tester">
+<meta property="og:description" content="Projects I'm working on, open for beta testing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a3fd6'/%3E%3Cpath d='M8 9h16M16 9v15' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<script>
+  // Use the saved theme before the page is drawn; otherwise follow the device.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("tester-theme"); } catch (e) {}
+    if (saved !== "dark" && saved !== "light")
+      saved = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = saved;
+  })();
+</script>
+<style>
+  :root { color-scheme: light; --bg: #fff; --ink: #16181d; --soft: #5b616e; --line: #dfe2e8; --link: #1a3fd6; }
+  :root[data-theme=dark] { color-scheme: dark; --bg: #121317; --ink: #eceef2; --soft: #a0a6b3; --line: #2d3038; --link: #9db4ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .page { max-width: 680px; margin: 0 auto; padding: clamp(24px, 6vw, 64px) 20px 64px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  h1 { margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -.02em; }
+  .intro { margin: 10px 0 36px; color: var(--soft); }
+  button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--ink); font: inherit; font-size: 15px; white-space: nowrap; cursor: pointer; }
+  button:hover { border-color: var(--soft); }
+  a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 24px 0; border-top: 1px solid var(--line); }
+  h2 { margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600; }
+  li p { margin: 8px 0 0; }
+  .meta { margin-top: 2px; font-size: 14px; color: var(--soft); }
+  .meta a { color: inherit; }
+  @media print {
+    :root, :root[data-theme=dark] { color-scheme: light; --bg: #fff; --ink: #000; --soft: #555; --line: #ccc; --link: #1a3fd6; }
+    button { display: none; }
+    li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Tester</h1>
+    <button id="theme" type="button" hidden>Dark mode</button>
+  </header>
+  <p class="intro">Projects I’m working on, open for beta testing. Tap a title to try one.</p>
+
+  <!-- To add a project, copy one <li>…</li> block and change its links, title, date and bio (up to 4 sentences). -->
+  <ul>
+    <li>
+      <h2><a href="https://revisionprocess.github.io/Game-1/">MushMash</a></h2>
+      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/Game-1" aria-label="MushMash on GitHub">GitHub</a></p>
+      <p>A four-player mushroom snake battle for the browser, best on a computer. Steer with the arrow keys or WASD and use your power-ups with the space bar. Reach the spore goal in each phase to move on to the next one.</p>
+    </li>
+
+    <li>
+      <h2><a href="https://revisionprocess.github.io/Game-1-Mobile/">MushMash Mobile</a></h2>
+      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/Game-1-Mobile" aria-label="MushMash Mobile on GitHub">GitHub</a></p>
+      <p>The snake battle rebuilt for iPhone, with a full-screen portrait arena. Swipe anywhere to steer and tap one action button to use power-ups. The rules, opponents and power-ups match the desktop game.</p>
+    </li>
+
+    <li>
+      <h2><a href="https://revisionprocess.github.io/Game-2/">MushMash: Battle Royale</a></h2>
+      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/Game-2" aria-label="MushMash: Battle Royale on GitHub">GitHub</a></p>
+      <p>A four-mushroom platform fighter with punches, kicks, uppercuts and head stomps. Play 10 arcade rounds, a three-minute quick battle, or versus with up to four people on one screen. It works on computers, phones and tablets, and supports game controllers.</p>
+    </li>
+
+    <li>
+      <h2><a href="https://revisionprocess.github.io/Game-3/">MushMash III: The Red Castle</a></h2>
+      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/Game-3" aria-label="MushMash III: The Red Castle on GitHub">GitHub</a></p>
+      <p>A turn-based dungeon crawler played on hexes. You are Peep, a red mushroom climbing from the deep tunnels to the Red Castle at level 10. Every move costs a card, so plan your route and reach the exit before you run out of cards or hearts. Each level is a new random map.</p>
+    </li>
+
+    <li>
+      <h2><a href="https://revisionprocess.github.io/shroom-generator/">MushMash Character Creator</a></h2>
+      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/shroom-generator" aria-label="MushMash Character Creator on GitHub">GitHub</a></p>
+      <p>Build, name and export your own Shroomie with the official MushMash artwork. Mix heads, bodies, eyes and mouths, then pick one of four colors. Drag and resize the face however you like, and save the result as a transparent PNG.</p>
+    </li>
+
+    <li>
+      <h2><a href="https://revisionprocess.github.io/cortex/">Cortex</a></h2>
+      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/cortex" aria-label="Cortex on GitHub">GitHub</a></p>
+      <p>A brain-training arcade game: five minutes, five abilities, one score. Fast microgames cover words, shapes, logic, memory and speed, and they adapt to how well you are doing. The score is just for fun and is not an IQ test.</p>
+    </li>
+
+    <li>
+      <h2><a href="https://revisionprocess.github.io/Filter/">Filter</a></h2>
+      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/Filter" aria-label="Filter on GitHub">GitHub</a></p>
+      <p>A photo editor that runs in your browser, with 17 filters previewed live on your own picture. Adjust light and color, crop, retouch, or remove the background. Your photos are never uploaded, and there is no account or watermark.</p>
+    </li>
+
+    <li>
+      <h2><a href="https://revisionprocess.github.io/Pager/">Pager</a></h2>
+      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/Pager" aria-label="Pager on GitHub">GitHub</a></p>
+      <p>A website and digital business card builder made for phones. Drag, resize and restyle blocks such as photos, buttons, menus, events and charts on a simple grid. Your pages stay in your browser, with no account needed.</p>
+    </li>
+
+    <li>
+      <h2><a href="https://revisionprocess.github.io/Shaper/">Shaper</a></h2>
+      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/Shaper" aria-label="Shaper on GitHub">GitHub</a></p>
+      <p>A free design app for making logos, emblems and icons from simple shapes. Round, pixelate, combine and cut shapes, add text, and work in layers. Export your design as SVG, PNG or JPG. It also works offline once installed.</p>
+    </li>
+  </ul>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement, button = document.getElementById("theme");
+    function label() { button.textContent = root.dataset.theme === "dark" ? "Light mode" : "Dark mode"; }
+    button.addEventListener("click", function () {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("tester-theme", root.dataset.theme); } catch (e) {}
+      label();
+    });
+    label();
+    button.hidden = false;
+  })();
+</script>
+</body>
+</html>
