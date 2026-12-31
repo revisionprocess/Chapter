@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beta Projects</title>
 <meta name="description" content="Work in progress. For testing purposes only. All work is intellectual property owned by revision. Do not distribute">
-<meta property="og:title" content="Tester">
+<meta property="og:title" content="Chapter">
 <meta property="og:description" content="Work in progress. For testing purposes only. All work is intellectual property owned by revision. Do not distribute">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a3fd6'/%3E%3Cpath d='M8 9h16M16 9v15' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a3fd6'/%3E%3Cpath d='M22 11a8 8 0 1 0 0 10' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
 <script>
   // Use the saved theme before the page is drawn; otherwise follow the device.
   (function () {
     var saved = null;
-    try { saved = localStorage.getItem("tester-theme"); } catch (e) {}
+    try { saved = localStorage.getItem("chapter-theme"); } catch (e) {}
     if (saved !== "dark" && saved !== "light")
       saved = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     document.documentElement.dataset.theme = saved;
@@ -34,7 +34,15 @@
   :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
   ul { list-style: none; margin: 0; padding: 0; }
   li { padding: 22px 0 12px; border-top: 1px solid var(--line); }
-  h2 { margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600; }
+  li { position: relative; }
+  .tag { position: absolute; top: 14px; right: -14px; width: 44px; min-height: 44px; padding: 0; border: 0; display: grid; place-items: center; }
+  .tag::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--tag); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .3); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .tag:hover::before { transform: scale(1.15); }
+  .tag[data-color=yellow] { --tag: #f5c211; }
+  .tag[data-color=green] { --tag: #22a559; }
+  .tag[data-color=blue] { --tag: #2f7bf6; }
+  .tag[data-color=red] { --tag: #e5383b; }
+  h2 { padding-right: 40px; margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600; }
   li p { margin: 0; }
   summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
@@ -47,7 +55,7 @@
   @media (prefers-reduced-motion: reduce) { summary::before { transition: none; } }
   @media print {
     :root, :root[data-theme=dark] { color-scheme: light; --bg: #fff; --ink: #000; --soft: #555; --line: #ccc; --link: #1a3fd6; }
-    button { display: none; }
+    #theme { display: none; }
     summary { min-height: 0; margin-top: 8px; font-weight: 600; }
     summary::before { display: none; }
     details p { padding-left: 0; margin-top: 8px; }
@@ -57,7 +65,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="updated">Last updated <time id="updated" datetime="2026-12-30T21:13-08:00">December 30, 2026, 9:13 PM PST</time></p>
+  <p class="updated">Last updated <time id="updated" datetime="2026-12-31T00:59-08:00">December 31, 2026, 12:59 AM PST</time></p>
   <header>
     <h1>Beta Projects</h1>
     <button id="theme" type="button" hidden>Light mode</button>
@@ -66,11 +74,11 @@
 
   <!--
     To change a project code, edit the number after "Project code:".
-    To add a project, copy one <li>…</li> block and change its links, title, code, Bio (up to 4 sentences) and Info.
+    To add a project, copy one <li>…</li> block and change its links, number and title, code, Bio (up to 4 sentences) and Info.
   -->
   <ul>
     <li>
-      <h2><a href="https://revisionprocess.github.io/Game-1/">Game 1</a></h2>
+      <h2><a href="https://revisionprocess.github.io/Game-1/">01: Game 1</a></h2>
       <p class="code">Project code: 001</p>
       <details>
         <summary aria-label="Bio: Game 1">Bio</summary>
@@ -82,7 +90,7 @@
       </details>
     </li>
     <li>
-      <h2><a href="https://revisionprocess.github.io/Game-1-Mobile/">Game 1 Mobile</a></h2>
+      <h2><a href="https://revisionprocess.github.io/Game-1-Mobile/">02: Game 1 Mobile</a></h2>
       <p class="code">Project code: 002</p>
       <details>
         <summary aria-label="Bio: Game 1 Mobile">Bio</summary>
@@ -94,7 +102,7 @@
       </details>
     </li>
     <li>
-      <h2><a href="https://revisionprocess.github.io/Game-2/">Game 2</a></h2>
+      <h2><a href="https://revisionprocess.github.io/Game-2/">03: Game 2</a></h2>
       <p class="code">Project code: 003</p>
       <details>
         <summary aria-label="Bio: Game 2">Bio</summary>
@@ -106,7 +114,7 @@
       </details>
     </li>
     <li>
-      <h2><a href="https://revisionprocess.github.io/Game-3/">Game 3</a></h2>
+      <h2><a href="https://revisionprocess.github.io/Game-3/">04: Game 3</a></h2>
       <p class="code">Project code: 004</p>
       <details>
         <summary aria-label="Bio: Game 3">Bio</summary>
@@ -118,7 +126,7 @@
       </details>
     </li>
     <li>
-      <h2><a href="https://revisionprocess.github.io/cortex/">Cortex</a></h2>
+      <h2><a href="https://revisionprocess.github.io/cortex/">05: Cortex</a></h2>
       <p class="code">Project code: 005</p>
       <details>
         <summary aria-label="Bio: Cortex">Bio</summary>
@@ -130,7 +138,7 @@
       </details>
     </li>
     <li>
-      <h2><a href="https://revisionprocess.github.io/Shaper/">Shaper</a></h2>
+      <h2><a href="https://revisionprocess.github.io/Shaper/">06: Shaper</a></h2>
       <p class="code">Project code: 006</p>
       <details>
         <summary aria-label="Bio: Shaper">Bio</summary>
@@ -142,7 +150,7 @@
       </details>
     </li>
     <li>
-      <h2><a href="https://revisionprocess.github.io/Filter/">Filter</a></h2>
+      <h2><a href="https://revisionprocess.github.io/Filter/">07: Filter</a></h2>
       <p class="code">Project code: 007</p>
       <details>
         <summary aria-label="Bio: Filter">Bio</summary>
@@ -154,7 +162,7 @@
       </details>
     </li>
     <li>
-      <h2><a href="https://revisionprocess.github.io/Pager/">Pager</a></h2>
+      <h2><a href="https://revisionprocess.github.io/Pager/">08: Pager</a></h2>
       <p class="code">Project code: 008</p>
       <details>
         <summary aria-label="Bio: Pager">Bio</summary>
@@ -166,7 +174,7 @@
       </details>
     </li>
     <li>
-      <h2><a href="https://revisionprocess.github.io/shroom-generator/">Mushroom Generator</a></h2>
+      <h2><a href="https://revisionprocess.github.io/shroom-generator/">09: Mushroom Generator</a></h2>
       <p class="code">Project code: 009</p>
       <details>
         <summary aria-label="Bio: Mushroom Generator">Bio</summary>
@@ -190,11 +198,32 @@
     }
     button.addEventListener("click", function () {
       root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-      try { localStorage.setItem("tester-theme", root.dataset.theme); } catch (e) {}
+      try { localStorage.setItem("chapter-theme", root.dataset.theme); } catch (e) {}
       label();
     });
     label();
     button.hidden = false;
+
+    // Each project gets a colored dot. Tapping it moves to the next color, saved in this browser only.
+    var colors = ["yellow", "green", "blue", "red"], tags = {};
+    try { tags = JSON.parse(localStorage.getItem("chapter-tags")) || {}; } catch (e) {}
+    document.querySelectorAll("li").forEach(function (item) {
+      var link = item.querySelector("h2 a"), id = link.getAttribute("href"), dot = document.createElement("button");
+      function paint(color) {
+        dot.dataset.color = color;
+        dot.title = "Color tag: " + color + ". Tap to change.";
+        dot.setAttribute("aria-label", "Color tag for " + link.textContent + ": " + color);
+      }
+      dot.type = "button";
+      dot.className = "tag";
+      paint(colors.indexOf(tags[id]) < 0 ? "yellow" : tags[id]);
+      dot.addEventListener("click", function () {
+        tags[id] = colors[(colors.indexOf(dot.dataset.color) + 1) % colors.length];
+        paint(tags[id]);
+        try { localStorage.setItem("chapter-tags", JSON.stringify(tags)); } catch (e) {}
+      });
+      link.parentNode.after(dot);
+    });
 
     // On the website, show when the page was last published. A saved copy keeps the time written above.
     var published = new Date(document.lastModified);
