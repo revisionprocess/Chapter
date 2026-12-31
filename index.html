@@ -33,14 +33,22 @@
   a:hover { text-decoration-thickness: 2px; }
   :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { padding: 24px 0; border-top: 1px solid var(--line); }
+  li { padding: 22px 0 12px; border-top: 1px solid var(--line); }
   h2 { margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600; }
-  li p { margin: 8px 0 0; }
-  .meta { margin-top: 2px; font-size: 14px; color: var(--soft); }
+  li p { margin: 0; }
+  summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: ""; width: 7px; height: 7px; margin-left: 2px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
+  details[open] summary::before { transform: rotate(45deg); }
+  summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+  details p { padding: 2px 0 4px 19px; }
+  li .meta { margin-top: 2px; font-size: 14px; color: var(--soft); }
   .meta a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { summary::before { transition: none; } }
   @media print {
     :root, :root[data-theme=dark] { color-scheme: light; --bg: #fff; --ink: #000; --soft: #555; --line: #ccc; --link: #1a3fd6; }
-    button { display: none; }
+    button, summary { display: none; }
+    details p { padding-left: 0; margin-top: 8px; }
     li { break-inside: avoid; }
   }
 </style>
@@ -51,62 +59,89 @@
     <h1>Tester</h1>
     <button id="theme" type="button" hidden>Dark mode</button>
   </header>
-  <p class="intro">Projects I’m working on, open for beta testing. Tap a title to try one.</p>
+  <p class="intro">Projects I’m working on, open for beta testing. Tap a title to try one, or open its description to see what it is.</p>
 
-  <!-- To add a project, copy one <li>…</li> block and change its links, title, date and bio (up to 4 sentences). -->
+  <!-- To add a project, copy one <li>…</li> block and change its links, title, time stamp and description (up to 4 sentences). -->
   <ul>
     <li>
       <h2><a href="https://revisionprocess.github.io/Game-1/">MushMash</a></h2>
-      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/Game-1" aria-label="MushMash on GitHub">GitHub</a></p>
-      <p>A four-player mushroom snake battle for the browser, best on a computer. Steer with the arrow keys or WASD and use your power-ups with the space bar. Reach the spore goal in each phase to move on to the next one.</p>
+      <p class="meta">Added <time datetime="2026-12-30T20:39-08:00">December 30, 2026, 8:39 PM PST</time> · <a href="https://github.com/revisionprocess/Game-1" aria-label="MushMash on GitHub">GitHub</a></p>
+      <details>
+        <summary aria-label="About MushMash">About this project</summary>
+        <p>A four-player mushroom snake battle for the browser, best on a computer. Steer with the arrow keys or WASD and use your power-ups with the space bar. Reach the spore goal in each phase to move on to the next one.</p>
+      </details>
     </li>
 
     <li>
       <h2><a href="https://revisionprocess.github.io/Game-1-Mobile/">MushMash Mobile</a></h2>
-      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/Game-1-Mobile" aria-label="MushMash Mobile on GitHub">GitHub</a></p>
-      <p>The snake battle rebuilt for iPhone, with a full-screen portrait arena. Swipe anywhere to steer and tap one action button to use power-ups. The rules, opponents and power-ups match the desktop game.</p>
+      <p class="meta">Added <time datetime="2026-12-30T20:39-08:00">December 30, 2026, 8:39 PM PST</time> · <a href="https://github.com/revisionprocess/Game-1-Mobile" aria-label="MushMash Mobile on GitHub">GitHub</a></p>
+      <details>
+        <summary aria-label="About MushMash Mobile">About this project</summary>
+        <p>The snake battle rebuilt for iPhone, with a full-screen portrait arena. Swipe anywhere to steer and tap one action button to use power-ups. The rules, opponents and power-ups match the desktop game.</p>
+      </details>
     </li>
 
     <li>
       <h2><a href="https://revisionprocess.github.io/Game-2/">MushMash: Battle Royale</a></h2>
-      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/Game-2" aria-label="MushMash: Battle Royale on GitHub">GitHub</a></p>
-      <p>A four-mushroom platform fighter with punches, kicks, uppercuts and head stomps. Play 10 arcade rounds, a three-minute quick battle, or versus with up to four people on one screen. It works on computers, phones and tablets, and supports game controllers.</p>
+      <p class="meta">Added <time datetime="2026-12-30T20:39-08:00">December 30, 2026, 8:39 PM PST</time> · <a href="https://github.com/revisionprocess/Game-2" aria-label="MushMash: Battle Royale on GitHub">GitHub</a></p>
+      <details>
+        <summary aria-label="About MushMash: Battle Royale">About this project</summary>
+        <p>A four-mushroom platform fighter with punches, kicks, uppercuts and head stomps. Play 10 arcade rounds, a three-minute quick battle, or versus with up to four people on one screen. It works on computers, phones and tablets, and supports game controllers.</p>
+      </details>
     </li>
 
     <li>
       <h2><a href="https://revisionprocess.github.io/Game-3/">MushMash III: The Red Castle</a></h2>
-      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/Game-3" aria-label="MushMash III: The Red Castle on GitHub">GitHub</a></p>
-      <p>A turn-based dungeon crawler played on hexes. You are Peep, a red mushroom climbing from the deep tunnels to the Red Castle at level 10. Every move costs a card, so plan your route and reach the exit before you run out of cards or hearts. Each level is a new random map.</p>
+      <p class="meta">Added <time datetime="2026-12-30T20:39-08:00">December 30, 2026, 8:39 PM PST</time> · <a href="https://github.com/revisionprocess/Game-3" aria-label="MushMash III: The Red Castle on GitHub">GitHub</a></p>
+      <details>
+        <summary aria-label="About MushMash III: The Red Castle">About this project</summary>
+        <p>A turn-based dungeon crawler played on hexes. You are Peep, a red mushroom climbing from the deep tunnels to the Red Castle at level 10. Every move costs a card, so plan your route and reach the exit before you run out of cards or hearts. Each level is a new random map.</p>
+      </details>
     </li>
 
     <li>
       <h2><a href="https://revisionprocess.github.io/shroom-generator/">MushMash Character Creator</a></h2>
-      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/shroom-generator" aria-label="MushMash Character Creator on GitHub">GitHub</a></p>
-      <p>Build, name and export your own Shroomie with the official MushMash artwork. Mix heads, bodies, eyes and mouths, then pick one of four colors. Drag and resize the face however you like, and save the result as a transparent PNG.</p>
+      <p class="meta">Added <time datetime="2026-12-30T20:39-08:00">December 30, 2026, 8:39 PM PST</time> · <a href="https://github.com/revisionprocess/shroom-generator" aria-label="MushMash Character Creator on GitHub">GitHub</a></p>
+      <details>
+        <summary aria-label="About MushMash Character Creator">About this project</summary>
+        <p>Build, name and export your own Shroomie with the official MushMash artwork. Mix heads, bodies, eyes and mouths, then pick one of four colors. Drag and resize the face however you like, and save the result as a transparent PNG.</p>
+      </details>
     </li>
 
     <li>
       <h2><a href="https://revisionprocess.github.io/cortex/">Cortex</a></h2>
-      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/cortex" aria-label="Cortex on GitHub">GitHub</a></p>
-      <p>A brain-training arcade game: five minutes, five abilities, one score. Fast microgames cover words, shapes, logic, memory and speed, and they adapt to how well you are doing. The score is just for fun and is not an IQ test.</p>
+      <p class="meta">Added <time datetime="2026-12-30T20:39-08:00">December 30, 2026, 8:39 PM PST</time> · <a href="https://github.com/revisionprocess/cortex" aria-label="Cortex on GitHub">GitHub</a></p>
+      <details>
+        <summary aria-label="About Cortex">About this project</summary>
+        <p>A brain-training arcade game: five minutes, five abilities, one score. Fast microgames cover words, shapes, logic, memory and speed, and they adapt to how well you are doing. The score is just for fun and is not an IQ test.</p>
+      </details>
     </li>
 
     <li>
       <h2><a href="https://revisionprocess.github.io/Filter/">Filter</a></h2>
-      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/Filter" aria-label="Filter on GitHub">GitHub</a></p>
-      <p>A photo editor that runs in your browser, with 17 filters previewed live on your own picture. Adjust light and color, crop, retouch, or remove the background. Your photos are never uploaded, and there is no account or watermark.</p>
+      <p class="meta">Added <time datetime="2026-12-30T20:39-08:00">December 30, 2026, 8:39 PM PST</time> · <a href="https://github.com/revisionprocess/Filter" aria-label="Filter on GitHub">GitHub</a></p>
+      <details>
+        <summary aria-label="About Filter">About this project</summary>
+        <p>A photo editor that runs in your browser, with 17 filters previewed live on your own picture. Adjust light and color, crop, retouch, or remove the background. Your photos are never uploaded, and there is no account or watermark.</p>
+      </details>
     </li>
 
     <li>
       <h2><a href="https://revisionprocess.github.io/Pager/">Pager</a></h2>
-      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/Pager" aria-label="Pager on GitHub">GitHub</a></p>
-      <p>A website and digital business card builder made for phones. Drag, resize and restyle blocks such as photos, buttons, menus, events and charts on a simple grid. Your pages stay in your browser, with no account needed.</p>
+      <p class="meta">Added <time datetime="2026-12-30T20:39-08:00">December 30, 2026, 8:39 PM PST</time> · <a href="https://github.com/revisionprocess/Pager" aria-label="Pager on GitHub">GitHub</a></p>
+      <details>
+        <summary aria-label="About Pager">About this project</summary>
+        <p>A website and digital business card builder made for phones. Drag, resize and restyle blocks such as photos, buttons, menus, events and charts on a simple grid. Your pages stay in your browser, with no account needed.</p>
+      </details>
     </li>
 
     <li>
       <h2><a href="https://revisionprocess.github.io/Shaper/">Shaper</a></h2>
-      <p class="meta">Added <time datetime="2026-12-30">December 30, 2026</time> · <a href="https://github.com/revisionprocess/Shaper" aria-label="Shaper on GitHub">GitHub</a></p>
-      <p>A free design app for making logos, emblems and icons from simple shapes. Round, pixelate, combine and cut shapes, add text, and work in layers. Export your design as SVG, PNG or JPG. It also works offline once installed.</p>
+      <p class="meta">Added <time datetime="2026-12-30T20:39-08:00">December 30, 2026, 8:39 PM PST</time> · <a href="https://github.com/revisionprocess/Shaper" aria-label="Shaper on GitHub">GitHub</a></p>
+      <details>
+        <summary aria-label="About Shaper">About this project</summary>
+        <p>A free design app for making logos, emblems and icons from simple shapes. Round, pixelate, combine and cut shapes, add text, and work in layers. Export your design as SVG, PNG or JPG. It also works offline once installed.</p>
+      </details>
     </li>
   </ul>
 </div>
@@ -121,6 +156,16 @@
     });
     label();
     button.hidden = false;
+
+    // Open every description while printing or saving as PDF, then put them back.
+    var opened = [];
+    addEventListener("beforeprint", function () {
+      opened = Array.from(document.querySelectorAll("details:not([open])"));
+      opened.forEach(function (d) { d.open = true; });
+    });
+    addEventListener("afterprint", function () {
+      opened.forEach(function (d) { d.open = false; });
+    });
   })();
 </script>
 </body>
