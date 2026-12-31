@@ -1,16 +1,24 @@
 # Tester
 
-A simple list of my projects, open for beta testing. The page itself is titled "Beta Projects". Each entry has a link, a time stamp of when it was added and a short description that opens and closes. The page has light and dark modes.
+A simple list of my projects, open for beta testing. The page itself is titled "Beta Projects". Each entry has a title link, a project code, and two sections that open and close: Bio (what it is) and Info (when the GitHub link was added). The page has light and dark modes.
 
 **Open the list:** https://revisionprocess.github.io/Tester/
 
 Everything is in `index.html`, with no build step or dependencies. It also works as a file you can send to someone.
 
+## Change a project code
+
+[Edit `index.html`](https://github.com/revisionprocess/Tester/edit/main/index.html), find `Project code: 001`, change the number and commit.
+
 ## Add a project
 
 1. In `index.html`, copy one `<li>…</li>` block.
-2. Change the two links, the title, the time stamp (both the `datetime` value and the visible text), the summary's `aria-label` and the description.
-3. Keep the description to 4 sentences or fewer.
+2. Change the links, title, project code, Bio, Info time stamp (both the `datetime` value and the visible text) and the two `aria-label`s.
+3. Keep the Bio to 4 sentences or fewer.
+
+## Last updated
+
+On the website, the time at the top is when the page was last published, so it updates itself after every change. A copy saved as a file shows the time written in `index.html`.
 
 ## Publishing
 
