@@ -1,6 +1,6 @@
 # Tester
 
-A simple list of my projects, open for beta testing. Each entry has a link, a time stamp of when it was added and a short description that opens and closes. The page has light and dark modes.
+A simple list of my projects, open for beta testing. The page itself is titled "Beta Projects". Each entry has a link, a time stamp of when it was added and a short description that opens and closes. The page has light and dark modes.
 
 **Open the list:** https://revisionprocess.github.io/Tester/
 
