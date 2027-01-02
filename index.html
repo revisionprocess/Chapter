@@ -51,7 +51,6 @@
   summary:hover { text-decoration: underline; text-underline-offset: 3px; }
   details p { padding: 2px 0 4px 19px; }
   .updated { margin: 0 0 14px; font-size: 14px; color: var(--soft); }
-  li .code { margin: 2px 0 4px; font-size: 15px; color: var(--soft); }
   @media (prefers-reduced-motion: reduce) { summary::before { transition: none; } }
   @media print {
     :root, :root[data-theme=dark] { color-scheme: light; --bg: #fff; --ink: #000; --soft: #555; --line: #ccc; --link: #1a3fd6; }
@@ -65,7 +64,7 @@
 </head>
 <body>
 <div class="page">
-  <p class="updated">Last updated <time id="updated" datetime="2027-01-01T23:34-08:00">January 1, 2027, 11:34 PM PST</time></p>
+  <p class="updated">Last updated <time id="updated" datetime="2027-01-01T23:45-08:00">January 1, 2027, 11:45 PM PST</time></p>
   <header>
     <h1>Beta Projects</h1>
     <button id="theme" type="button" hidden>Light mode</button>
@@ -73,13 +72,11 @@
   <p class="intro">Work in progress. For testing purposes only. All work is intellectual property owned by revision. Do not distribute</p>
 
   <!--
-    To change a project code, edit the number after "Project code:".
-    To add a project, copy one <li>…</li> block and change its links, number and title, code, Bio (up to 4 sentences) and Info.
+    To add a project, copy one <li>…</li> block and change its links, number and title, Bio (up to 4 sentences) and Info.
   -->
   <ul>
     <li>
       <h2><a href="https://revisionprocess.github.io/Game-1/">01: Game 1</a></h2>
-      <p class="code">Project code: 001</p>
       <details>
         <summary aria-label="Bio: Game 1">Bio</summary>
         <p>A four-player mushroom snake battle for the browser, best on a computer. Steer with the arrow keys or WASD and use your power-ups with the space bar. Reach the spore goal in each phase to move on to the next one.</p>
@@ -91,7 +88,6 @@
     </li>
     <li>
       <h2><a href="https://revisionprocess.github.io/Game-1-Mobile/">02: Game 1 Mobile</a></h2>
-      <p class="code">Project code: 002</p>
       <details>
         <summary aria-label="Bio: Game 1 Mobile">Bio</summary>
         <p>Game 1 rebuilt for iPhone, with a full-screen portrait arena. Swipe anywhere to steer and tap one action button to use power-ups. The rules, opponents and power-ups match Game 1.</p>
@@ -103,7 +99,6 @@
     </li>
     <li>
       <h2><a href="https://revisionprocess.github.io/Game-2/">03: Game 2</a></h2>
-      <p class="code">Project code: 003</p>
       <details>
         <summary aria-label="Bio: Game 2">Bio</summary>
         <p>A four-mushroom platform fighter with punches, kicks, uppercuts and head stomps. Play 10 arcade rounds, a three-minute quick battle, or versus with up to four people on one screen. It works on computers, phones and tablets, and supports game controllers.</p>
@@ -115,7 +110,6 @@
     </li>
     <li>
       <h2><a href="https://revisionprocess.github.io/Game-3/">04: Game 3</a></h2>
-      <p class="code">Project code: 004</p>
       <details>
         <summary aria-label="Bio: Game 3">Bio</summary>
         <p>A turn-based dungeon crawler played on hexes. You are Peep, a red mushroom climbing from the deep tunnels to the Red Castle at level 10. Every move costs a card, so plan your route and reach the exit before you run out of cards or hearts. Each level is a new random map.</p>
@@ -127,7 +121,6 @@
     </li>
     <li>
       <h2><a href="https://revisionprocess.github.io/cortex/">05: Cortex</a></h2>
-      <p class="code">Project code: 005</p>
       <details>
         <summary aria-label="Bio: Cortex">Bio</summary>
         <p>A brain-training arcade game: five minutes, five abilities, one score. Fast microgames cover words, shapes, logic, memory and speed, and they adapt to how well you are doing. The score is just for fun and is not an IQ test.</p>
@@ -139,7 +132,6 @@
     </li>
     <li>
       <h2><a href="https://revisionprocess.github.io/Shaper/">06: Shaper</a></h2>
-      <p class="code">Project code: 006</p>
       <details>
         <summary aria-label="Bio: Shaper">Bio</summary>
         <p>A free design app for making logos, emblems and icons from simple shapes. Round, pixelate, combine and cut shapes, add text, and work in layers. Export your design as SVG, PNG or JPG. It also works offline once installed.</p>
@@ -150,8 +142,18 @@
       </details>
     </li>
     <li>
-      <h2><a href="https://revisionprocess.github.io/Filter/">07: Filter</a></h2>
-      <p class="code">Project code: 007</p>
+      <h2><a href="https://revisionprocess.github.io/Shaper-Mobile/">07: Shaper (Mobile)</a></h2>
+      <details>
+        <summary aria-label="Bio: Shaper (Mobile)">Bio</summary>
+        <p>The touch version of Shaper, a free design app for making logos, emblems and icons on your phone or tablet. Tap to add shapes, drag to move them, and pinch to zoom. Projects open in both apps, so you can start on your phone and finish on your computer. Add it to your home screen and it also works offline.</p>
+      </details>
+      <details>
+        <summary aria-label="Info: Shaper (Mobile)">Info</summary>
+        <p>GitHub link added <time datetime="2027-01-01T23:34-08:00">January 1, 2027, 11:34 PM PST</time><br><a href="https://github.com/revisionprocess/Shaper-Mobile" aria-label="Shaper (Mobile) on GitHub">View on GitHub</a></p>
+      </details>
+    </li>
+    <li>
+      <h2><a href="https://revisionprocess.github.io/Filter/">08: Filter</a></h2>
       <details>
         <summary aria-label="Bio: Filter">Bio</summary>
         <p>A photo editor that runs in your browser, with 17 filters previewed live on your own picture. Adjust light and color, crop, retouch, or remove the background. Your photos are never uploaded, and there is no account or watermark.</p>
@@ -162,8 +164,7 @@
       </details>
     </li>
     <li>
-      <h2><a href="https://revisionprocess.github.io/Pager/">08: Pager</a></h2>
-      <p class="code">Project code: 008</p>
+      <h2><a href="https://revisionprocess.github.io/Pager/">09: Pager</a></h2>
       <details>
         <summary aria-label="Bio: Pager">Bio</summary>
         <p>A website and digital business card builder made for phones. Drag, resize and restyle blocks such as photos, buttons, menus, events and charts on a simple grid. Your pages stay in your browser, with no account needed.</p>
@@ -174,8 +175,7 @@
       </details>
     </li>
     <li>
-      <h2><a href="https://revisionprocess.github.io/shroom-generator/">09: Mushroom Generator</a></h2>
-      <p class="code">Project code: 009</p>
+      <h2><a href="https://revisionprocess.github.io/shroom-generator/">10: Mushroom Generator</a></h2>
       <details>
         <summary aria-label="Bio: Mushroom Generator">Bio</summary>
         <p>Build, name and export your own Shroomie with the official MushMash artwork. Mix heads, bodies, eyes and mouths, then pick one of four colors. Drag and resize the face however you like, and save the result as a transparent PNG.</p>
@@ -183,18 +183,6 @@
       <details>
         <summary aria-label="Info: Mushroom Generator">Info</summary>
         <p>GitHub link added <time datetime="2026-12-30T20:39-08:00">December 30, 2026, 8:39 PM PST</time><br><a href="https://github.com/revisionprocess/shroom-generator" aria-label="Mushroom Generator on GitHub">View on GitHub</a></p>
-      </details>
-    </li>
-    <li>
-      <h2><a href="https://revisionprocess.github.io/Shaper-Mobile/">10: Shaper Mobile</a></h2>
-      <p class="code">Project code: 010</p>
-      <details>
-        <summary aria-label="Bio: Shaper Mobile">Bio</summary>
-        <p>The touch version of Shaper, a free design app for making logos, emblems and icons on your phone or tablet. Tap to add shapes, drag to move them, and pinch to zoom. Projects open in both apps, so you can start on your phone and finish on your computer. Add it to your home screen and it also works offline.</p>
-      </details>
-      <details>
-        <summary aria-label="Info: Shaper Mobile">Info</summary>
-        <p>GitHub link added <time datetime="2027-01-01T23:34-08:00">January 1, 2027, 11:34 PM PST</time><br><a href="https://github.com/revisionprocess/Shaper-Mobile" aria-label="Shaper Mobile on GitHub">View on GitHub</a></p>
       </details>
     </li>
   </ul>
